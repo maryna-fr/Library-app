@@ -1,11 +1,12 @@
-Л.р. 3, варіант 13 «Бібліотека»
+Л.р. 4 — додаткові вікна (варіант 13 «Бібліотека»)
 
-1. Android Studio -> New Project -> Empty Views Activity
-   Name: Library, Package: com.example.library, Language: Kotlin, Min SDK 24.
-2. Скопіюйте з архіву в проєкт (з заміною):
-   app/src/main/java/com/example/library/*.kt
-   app/src/main/res/layout/activity_main.xml
-   app/src/main/res/drawable/cell_border.xml, cell_header.xml
-3. Якщо пакет інший — змініть рядок "package ..." у чотирьох .kt файлах
-   і імпорт R не потрібен (R у тому ж пакеті).
-4. Run.
+Скопіюйте з заміною (структура папок збігається з проєктом):
+  app/src/main/java/com/example/library/  — 6 файлів .kt (Book.kt і SampleData.kt з Л.р. 3 не змінюються)
+  app/src/main/res/layout/               — activity_main, activity_add_book, activity_book_details
+  app/src/main/res/layout-land/          — activity_add_book (альбомна орієнтація)
+  app/src/main/res/values/strings.xml    — замінити повністю
+
+У AndroidManifest.xml всередину <application> (після <activity ... MainActivity>) додайте:
+
+    <activity android:name=".AddBookActivity" android:exported="false" />
+    <activity android:name=".BookDetailsActivity" android:exported="false" />
