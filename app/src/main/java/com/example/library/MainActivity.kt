@@ -109,7 +109,7 @@ class MainActivity : LoggingActivity() {
             addLauncher.launch(Intent(this, AddBookActivity::class.java))
         }
         findViewById<Button>(R.id.btnCharts).setOnClickListener {
-            Toast.makeText(this, R.string.charts_stub, Toast.LENGTH_SHORT).show()
+            startActivity(Intent(this, ChartsActivity::class.java))
         }
     }
 

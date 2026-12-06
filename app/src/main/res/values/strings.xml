@@ -12,7 +12,14 @@
     <string name="add_book">Додати книгу</string>
     <string name="charts">Діаграми</string>
     <string name="no_books">Книг не знайдено</string>
-    <string name="charts_stub">Діаграми — будуть у Л.р. 5</string>
+    <string name="chart_tab_genre">За жанрами</string>
+    <string name="chart_tab_year">За роками видання</string>
+    <string name="chart_tab_place">За місцем видання</string>
+    <string name="chart_title_genre">Кількість книг за жанрами</string>
+    <string name="chart_title_year">Кількість книг за роками видання</string>
+    <string name="chart_title_place">Частка книг за місцем видання</string>
+    <string name="chart_total">Усього книг у базі: %1$d</string>
+    <string name="chart_no_data">Немає даних</string>
 
     <!-- Заголовки стовпців -->
     <string name="col_author">Автор</string>

@@ -1,21 +1,33 @@
 package com.example.library
 
-/** Сховище книг у пам'яті. У Л.р. 5 його буде замінено на базу даних Room. */
+import android.content.Context
+
+/**
+ * Сховище книг. У Л.р. 4 це був список у пам'яті, у Л.р. 5 дані зберігаються
+ * у вбудованій базі SQLite (LibraryDbHelper). Публічний інтерфейс не змінився,
+ * тому вікна з Л.р. 4 працюють без змін.
+ */
 object BookRepository {
-    private val items = SampleData.books.toMutableList()
+    private lateinit var db: LibraryDbHelper
 
-    fun all(): List<Book> = items.toList()
-    fun find(reg: Int): Book? = items.firstOrNull { it.regNumber == reg }
-    fun exists(reg: Int): Boolean = items.any { it.regNumber == reg }
-    fun nextRegNumber(): Int = (items.maxOfOrNull { it.regNumber } ?: 1000) + 1
-    fun genres(): List<String> = items.map { it.genre }.distinct().sorted()
-
-    fun add(book: Book) { items.add(book) }
-
-    fun update(book: Book) {
-        val i = items.indexOfFirst { it.regNumber == book.regNumber }
-        if (i >= 0) items[i] = book
+    /** Викликається з LoggingActivity.onCreate; повторні виклики безпечні. */
+    fun init(context: Context) {
+        if (!::db.isInitialized) db = LibraryDbHelper(context)
     }
 
-    fun delete(reg: Int) { items.removeAll { it.regNumber == reg } }
+    fun all(): List<Book> = db.getAll()
+    fun find(reg: Int): Book? = db.find(reg)
+    fun exists(reg: Int): Boolean = db.find(reg) != null
+    fun nextRegNumber(): Int = db.nextRegNumber()
+    fun genres(): List<String> = db.getGenres()
+    fun count(): Int = db.count()
+
+    fun add(book: Book) { db.insert(book) }
+    fun update(book: Book) = db.update(book)
+    fun delete(reg: Int) = db.delete(reg)
+
+    // Статистика для діаграм (запити GROUP BY)
+    fun countByGenre() = db.countByGenre()
+    fun countByYear() = db.countByYear()
+    fun countByPlace() = db.countByPlace()
 }

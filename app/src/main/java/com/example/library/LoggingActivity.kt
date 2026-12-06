@@ -11,7 +11,11 @@ import androidx.appcompat.app.AppCompatActivity
 open class LoggingActivity : AppCompatActivity() {
     private val tag: String get() = javaClass.simpleName
 
-    override fun onCreate(savedInstanceState: Bundle?) { super.onCreate(savedInstanceState); Log.d(tag, "onCreate") }
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        BookRepository.init(applicationContext) // відкриває базу даних (Л.р. 5)
+        Log.d(tag, "onCreate")
+    }
     override fun onRestart() { super.onRestart(); Log.d(tag, "onRestart") }
     override fun onStart() { super.onStart(); Log.d(tag, "onStart") }
     override fun onResume() { super.onResume(); Log.d(tag, "onResume") }
