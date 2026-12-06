@@ -1,6 +1,6 @@
 package com.example.library
 
-/** Тестові дані. У Л.р. 5 будуть замінені даними з бази (Room). */
+/** Початкові дані: один раз завантажуються в базу SQLite (LibraryDbHelper.onCreate). */
 object SampleData {
     val books = listOf(
         Book(1001, "Кобзар", "Шевченко Т.Г.", "Київ", "Дніпро", 2019, 640, "Поезія",

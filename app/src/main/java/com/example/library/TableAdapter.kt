@@ -1,6 +1,7 @@
 package com.example.library
 
 import android.content.Context
+import android.graphics.Typeface
 import android.text.TextUtils
 import android.view.Gravity
 import android.view.ViewGroup
@@ -26,13 +27,14 @@ fun makeCell(context: Context, text: String, widthDp: Int, header: Boolean): Tex
         ellipsize = TextUtils.TruncateAt.END
         gravity = if (header) Gravity.CENTER else Gravity.CENTER_VERTICAL
         setBackgroundResource(if (header) R.drawable.cell_header else R.drawable.cell_border)
-        if (header) setTypeface(typeface, android.graphics.Typeface.BOLD)
+        if (header) setTypeface(typeface, Typeface.BOLD)
     }
 }
 
 class TableAdapter(
     private val columns: List<Column>,
-    private val rows: List<Book>
+    private val rows: List<Book>,
+    private val onRowClick: (Book) -> Unit
 ) : RecyclerView.Adapter<TableAdapter.RowHolder>() {
 
     class RowHolder(val row: LinearLayout) : RecyclerView.ViewHolder(row)
@@ -53,6 +55,7 @@ class TableAdapter(
         columns.forEachIndexed { i, col ->
             (holder.row.getChildAt(i) as TextView).text = col.value(book)
         }
+        holder.row.setOnClickListener { onRowClick(book) }
     }
 
     override fun getItemCount() = rows.size

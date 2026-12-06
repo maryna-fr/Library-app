@@ -1,3 +1,68 @@
 <resources>
-    <string name="app_name">Library</string>
+    <string name="app_name">Бібліотека</string>
+
+    <!-- Головне вікно -->
+    <string name="tab_subject">Предметний каталог</string>
+    <string name="tab_alphabet">Алфавітний каталог</string>
+    <string name="tab_new">Нові надходження</string>
+    <string name="genre_label">Жанр:</string>
+    <string name="all_genres">Усі жанри</string>
+    <string name="mode_last10">10 останніх номерів</string>
+    <string name="mode_year">Поточний рік</string>
+    <string name="add_book">Додати книгу</string>
+    <string name="charts">Діаграми</string>
+    <string name="no_books">Книг не знайдено</string>
+    <string name="chart_tab_genre">За жанрами</string>
+    <string name="chart_tab_year">За роками видання</string>
+    <string name="chart_tab_place">За місцем видання</string>
+    <string name="chart_title_genre">Кількість книг за жанрами</string>
+    <string name="chart_title_year">Кількість книг за роками видання</string>
+    <string name="chart_title_place">Частка книг за місцем видання</string>
+    <string name="chart_total">Усього книг у базі: %1$d</string>
+    <string name="chart_no_data">Немає даних</string>
+
+    <!-- Заголовки стовпців -->
+    <string name="col_author">Автор</string>
+    <string name="col_genre">Жанр</string>
+    <string name="col_about_book">Про книгу</string>
+    <string name="col_about_author">Про автора</string>
+    <string name="col_pages">Сторінок</string>
+    <string name="col_title">Назва</string>
+    <string name="col_year">Рік вид.</string>
+    <string name="col_place">Місце вид.</string>
+    <string name="col_publisher">Видавництво</string>
+    <string name="col_publisher_short">Вид-во</string>
+
+    <!-- Реєстраційна картка -->
+    <string name="form_title_add">Реєстраційна картка: нова книга</string>
+    <string name="form_title_edit">Реєстраційна картка: редагування</string>
+    <string name="hint_reg">Реєстраційний номер</string>
+    <string name="hint_title">Назва</string>
+    <string name="hint_author">Автор (Прізвище І.П.)</string>
+    <string name="hint_place">Місце видання</string>
+    <string name="hint_publisher">Видавництво</string>
+    <string name="hint_year">Рік видання</string>
+    <string name="hint_pages">Кількість сторінок</string>
+    <string name="hint_genre">Жанр</string>
+    <string name="hint_about">Про книгу</string>
+    <string name="hint_about_author">Про автора</string>
+    <string name="save">Зберегти</string>
+    <string name="cancel">Скасувати</string>
+    <string name="err_required">Заповніть це поле</string>
+    <string name="err_reg_num">Введіть додатне число</string>
+    <string name="err_reg_dup">Такий реєстраційний номер уже є</string>
+    <string name="err_year">Некоректний рік видання</string>
+    <string name="err_pages">Введіть додатне число</string>
+    <string name="book_saved">Книгу збережено</string>
+
+    <!-- Деталі -->
+    <string name="details_title">Картка книги</string>
+    <string name="edit">Редагувати</string>
+    <string name="delete">Видалити</string>
+    <string name="close">Закрити</string>
+    <string name="confirm_delete_title">Видалення</string>
+    <string name="confirm_delete_msg">Видалити книгу «%1$s»?</string>
+    <string name="yes">Так</string>
+    <string name="no">Ні</string>
+    <string name="book_deleted">Книгу видалено</string>
 </resources>
